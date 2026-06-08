@@ -1,0 +1,20 @@
+defaults:
+  - default
+
+dataset:
+  name: inbreast
+  # Download from: https://medicalresearch.inescporto.pt/breastresearch/index.php/Get_INbreast_Database
+  # Place DICOM files in: data/inbreast/
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+  use_weighted_sampler: true
+
+training:
+  batch_size: 4
+
+paths:
+  data_root: data/inbreast/
+  checkpoint_dir: checkpoints/inbreast/
+  log_dir: logs/inbreast/
+  output_dir: outputs/inbreast/

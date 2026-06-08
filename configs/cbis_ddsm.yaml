@@ -1,0 +1,21 @@
+defaults:
+  - default
+
+dataset:
+  name: cbis_ddsm
+  # Download from: https://www.cancerimagingarchive.net/collection/cbis-ddsm/
+  # Place DICOM files in: data/cbis_ddsm/
+  train_split: 0.70
+  val_split: 0.15
+  test_split: 0.15
+  # Class-weighted sampling to balance benign/malignant per batch
+  use_weighted_sampler: true
+
+training:
+  batch_size: 4
+
+paths:
+  data_root: data/cbis_ddsm/
+  checkpoint_dir: checkpoints/cbis_ddsm/
+  log_dir: logs/cbis_ddsm/
+  output_dir: outputs/cbis_ddsm/

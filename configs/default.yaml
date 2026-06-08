@@ -1,0 +1,51 @@
+# BiLoG-Net default configuration
+seed: 42
+
+model:
+  in_channels: 1                    # Grayscale mammography
+  encoder_channels: [32, 64, 128, 256]
+  bottleneck_channels: 512
+  squeeze_ratio: 0.25               # Fire block squeeze ratio (1/4 of input channels)
+  gfem_reduction: 4                 # GFEM-Lite channel reduction ratio
+  num_classes: 1                    # Binary: benign=0, malignant=1
+  dropout: 0.3
+
+data:
+  image_size: 512
+  num_workers: 4
+  pin_memory: true
+
+augmentation:
+  horizontal_flip_p: 0.5
+  vertical_flip_p: 0.3
+  rotate_limit: 15
+  rotate_p: 0.4
+  brightness_contrast_p: 0.3
+  gaussian_blur_p: 0.2
+  gaussian_blur_sigma: [0.5, 1.5]
+  elastic_transform_p: 0.2
+  grid_distortion_p: 0.15
+
+training:
+  epochs: 100
+  batch_size: 4                     # 4–8 per paper; start at 4 for 512x512
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  seg_loss_weight: 1.0              # λ_seg in total loss
+  cls_loss_weight: 0.5              # λ_cls in total loss
+  bce_weight: 0.5                   # α within segmentation loss
+  dice_weight: 0.5                  # (1-α) within segmentation loss
+  early_stopping_patience: 15
+  early_stopping_metric: val_seg_loss
+  cosine_t_max: 100                 # CosineAnnealingLR T_max
+  cosine_eta_min: 1.0e-7
+  amp: true                         # Automatic Mixed Precision
+  grad_clip: 1.0
+  save_top_k: 3
+  log_every_n_steps: 10
+
+paths:
+  data_root: data/
+  checkpoint_dir: checkpoints/
+  log_dir: logs/
+  output_dir: outputs/
