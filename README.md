@@ -9,7 +9,7 @@ This repository contains the official implementation of:
 
 > **“BiLoG-Net: A Bi-Context Location-Guided Network for Breast Mass Segmentation and Malignancy Classification in Mammography”**  
 > *Abu Fatema Mohammad Abdun Noor, Md Imam Ahasan, Md Samiul Ahasan, Kah Ong Michael Goh, SM Hasan Mahmud, Raihana Zannat*  
-> Submitted to **Computer Modeling in Engineering & Sciences (CMES)**, June 2026.
+> Accepted in **Computer Modeling in Engineering & Sciences (CMES)**. Preprint: [arXiv:2607.10188](https://arxiv.org/abs/2607.10188).
 
 ## 1. Overview
 BiLoG-Net is a deep learning framework for **joint breast mass segmentation and malignancy classification** in full-field digital mammography. It introduces:
